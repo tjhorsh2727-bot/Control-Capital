@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ControlCapital</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.phone {
+    width: 390px;
+    height: 844px;
+    background: #f8fff9;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0,0,0,.25);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+header {
+    background: white;
+    padding: 18px;
+    text-align: center;
+    border-bottom: 2px solid #C8E6C9;
+}
+
+.logoText {
+    font-size: 25px;
+    font-weight: bold;
+    color: #2E7D32;
+}
+
+.screen {
+    display: none;
+    padding: 22px;
+    overflow-y: auto;
+    flex: 1;
+    padding-bottom: 90px;
+}
+
+.active {
+    display: block;
+}
+
+h1 {
+    text-align: center;
+    color: #2E7D32;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+h2 {
+    color: #2E7D32;
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #555;
+    margin-bottom: 13px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 14px;
+    margin-top: 7px;
+    margin-bottom: 16px;
+    border: 2px solid #A5D6A7;
+    border-radius: 12px;
+    font-size: 17px;
+    background: white;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: #43A047;
+    box-shadow: 0 0 0 3px rgba(67,160,71,.12);
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 13px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: .2s;
+}
+
+button:active {
+    transform: scale(.97);
+}
+
+.verde {
+    background: #43A047;
+    color: white;
+}
+
+.verde:hover {
+    background: #2E7D32;
+}
+
+.azul {
+    background: #1E88E5;
+    color: white;
+}
+
+.azul:hover {
+    background: #1565C0;
+}
+
+.gris {
+    background: #9E9E9E;
+    color: white;
+}
+
+.rojo {
+    background: #E53935;
+    color: white;
+}
+
+.rojo:hover {
+    background: #C62828;
+}
+
+.card {
+    background: white;
+    padding: 18px;
+    margin: 15px 0;
+    border-radius: 16px;
+    box-shadow: 0 5px 15px rgba(0,0,0,.10);
+}
+
+.cardCentro {
+    text-align: center;
+}
+
+.money {
+    font-size: 30px;
+    font-weight: bold;
+    color: #2E7D32;
+    margin: 5px 0 0;
+}
+
+.stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.stat:last-child {
+    border-bottom: none;
+}
+
+.stat span:last-child {
+    font-weight: bold;
+    color: #333;
+}
+
+.bienvenida {
+    text-align: center;
+    padding: 10px 0;
+}
+
+.iconoInicio {
+    font-size: 55px;
+    margin-bottom: 8px;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+    color: #444;
+    font-size: 15px;
+}
+
+.lista {
+    margin-top: 10px;
+}
+
+.item {
+    background: #f5faf6;
+    border-left: 5px solid #43A047;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 9px;
+}
+
+.item strong {
+    color: #2E7D32;
+}
+
+.item small {
+    display: block;
+    color: #777;
+    margin-top: 4px;
+}
+
+.itemCasa {
+    border-left-color: #FB8C00;
+}
+
+.itemNegocio {
+    border-left-color: #43A047;
+}
+
+.vacio {
+    text-align: center;
+    color: #888;
+    padding: 15px;
+    font-size: 14px;
+}
+
+.resumenBox {
+    text-align: center;
+    padding: 18px;
+    border-radius: 18px;
+    background: #E8F5E9;
+    margin-bottom: 15px;
+}
+
+.gananciaPositiva {
+    color: #2E7D32;
+}
+
+.gananciaNegativa {
+    color: #E53935;
+}
+
+.estado {
+    padding: 15px;
+    border-radius: 13px;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.estado.verdeEstado {
+    background: #E8F5E9;
+    color: #2E7D32;
+}
+
+.estado.amarilloEstado {
+    background: #FFF8E1;
+    color: #F57C00;
+}
+
+.estado.rojoEstado {
+    background: #FFEBEE;
+    color: #C62828;
+}
+
+.bottomNav {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 70px;
+    background: white;
+    border-top: 1px solid #ddd;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 10;
+}
+
+.navBtn {
+    background: none;
+    color: #777;
+    margin: 0;
+    padding: 7px 3px;
+    font-size: 12px;
+    width: 25%;
+}
+
+.navBtn span {
+    display: block;
+    font-size: 22px;
+    margin-bottom: 2px;
+}
+
+.navBtn.activeNav {
+    color: #2E7D32;
+    font-weight: bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+
+<header>
+    <div class="logoText">
+        💰 ControlCapital
+    </div>
+</header>
+<!-- ================= PANTALLA INICIO ================= -->
+
+<div id="inicio" class="screen active">
+
+    <div class="bienvenida">
+
+        <div class="iconoInicio">💰</div>
+
+        <h1>ControlCapital</h1>
+
+        <p>
+            Controla el dinero de tu negocio de manera fácil,
+            rápida y ordenada.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>¿Qué puedes hacer?</h2>
+
+        <div class="feature">
+            ✅ Registrar tu capital inicial
+        </div>
+
+        <div class="feature">
+            🛒 Registrar tus ventas
+        </div>
+
+        <div class="feature">
+            💼 Controlar gastos del negocio
+        </div>
+
+        <div class="feature">
+            🏠 Identificar gastos personales
+        </div>
+
+        <div class="feature">
+            📈 Consultar tus ganancias
+        </div>
+
+        <div class="feature">
+            💰 Saber cuánto dinero tienes disponible
+        </div>
+
+    </div>
+
+
+    <div class="card cardCentro">
+
+        <h2>Tu negocio, bajo control</h2>
+
+        <p>
+            Evita mezclar el dinero de tu negocio con los
+            gastos personales y conoce cómo está funcionando realmente.
+        </p>
+
+        <button
+            class="verde"
+            onclick="mostrar('capital')">
+            Comenzar
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================= PANTALLA CAPITAL ================= -->
+
+<div id="capital" class="screen">
+
+    <h1>Capital Inicial</h1>
+
+    <p>
+        Ingresa el dinero con el que iniciarás tu negocio hoy.
+        Este monto será la base para controlar tus finanzas.
+    </p>
+
+
+    <div class="card">
+
+        <h2>💰 Capital del negocio</h2>
+
+        <p>
+            Registra cuánto dinero tienes disponible para comenzar
+            tus actividades.
+        </p>
+
+        <input
+            type="number"
+            id="capitalInicial"
+            placeholder="Ejemplo: 500"
+            min="0"
+            step="0.01">
+
+    </div>
+
+
+    <button
+        class="verde"
+        onclick="guardarCapital()">
+        Guardar capital
+    </button>
+
+
+    <button
+        class="gris"
+        onclick="mostrar('inicio')">
+        Regresar
+    </button>
+
+</div>
+<!-- ================= PANTALLA VENTAS ================= -->
+
+<div id="ventas" class="screen">
+
+    <h1>Registrar Venta</h1>
+
+    <p>
+        Registra cada venta realizada para conocer cuánto dinero
+        está ingresando a tu negocio.
+    </p>
+
+
+    <div class="card">
+
+        <h2>🛒 Producto</h2>
+
+        <input
+            type="text"
+            id="producto"
+            placeholder="Ejemplo: Coca Cola 3L">
+
+
+        <h2>💵 Precio</h2>
+
+        <input
+            type="number"
+            id="precio"
+            placeholder="Ejemplo: 12"
+            min="0"
+            step="0.01">
+
+
+        <h2>🔢 Cantidad</h2>
+
+        <input
+            type="number"
+            id="cantidad"
+            placeholder="Ejemplo: 2"
+            min="1"
+            step="1">
+
+    </div>
+
+
+    <button
+        class="verde"
+        onclick="agregarVenta()">
+        Agregar Venta
+    </button>
+
+
+    <div class="card">
+
+        <h2>📋 Ventas registradas</h2>
+
+        <div
+            id="listaVentas"
+            class="lista">
+
+            <div class="vacio">
+                Todavía no hay ventas registradas.
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <button
+        class="azul"
+        onclick="mostrar('gastos')">
+        Siguiente
+    </button>
+
+
+    <button
+        class="gris"
+        onclick="mostrar('capital')">
+        Regresar
+    </button>
+
+</div>
+<!-- ================= PANTALLA GASTOS ================= -->
+
+<div id="gastos" class="screen">
+
+    <h1>Registrar Gastos</h1>
+
+    <p>
+        Registra todos los gastos para saber en qué se está
+        utilizando el dinero del negocio.
+    </p>
+
+
+    <div class="card">
+
+        <h2>💼 Tipo de gasto</h2>
+
+        <select id="tipoGasto">
+
+            <option value="negocio">
+                💼 Gasto del negocio
+            </option>
+
+            <option value="casa">
+                🏠 Gasto de la casa
+            </option>
+
+        </select>
+
+
+        <h2>💵 Monto</h2>
+
+        <input
+            type="number"
+            id="montoGasto"
+            placeholder="Ejemplo: 50"
+            min="0"
+            step="0.01">
+
+    </div>
+
+
+    <button
+        class="verde"
+        onclick="agregarGasto()">
+        Registrar gasto
+    </button>
+
+
+    <div class="card">
+
+        <h2>📋 Gastos registrados</h2>
+
+        <div
+            id="listaGastos"
+            class="lista">
+
+            <div class="vacio">
+                Todavía no hay gastos registrados.
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <button
+        class="azul"
+        onclick="actualizarResumen(); mostrar('resumen')">
+        Ver resumen
+    </button>
+
+
+    <button
+        class="gris"
+        onclick="mostrar('ventas')">
+        Regresar
+    </button>
+
+</div>
+<!-- ================= PANTALLA RESUMEN ================= -->
+
+<div id="resumen" class="screen">
+
+    <h1>Resumen Financiero</h1>
+
+    <p>
+        Aquí puedes consultar el estado actual de tu negocio
+        según los datos registrados.
+    </p>
+
+
+    <div class="resumenBox">
+
+        <p>💰 Dinero disponible</p>
+
+        <div class="money">
+            S/ <span id="txtDisponible">0.00</span>
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="stat">
+            <span>💰 Capital inicial</span>
+
+            <span>
+                S/ <span id="txtCapital">0.00</span>
+            </span>
+        </div>
+
+
+        <div class="stat">
+            <span>🛒 Total de ventas</span>
+
+            <span>
+                S/ <span id="txtVentas">0.00</span>
+            </span>
+        </div>
+
+
+        <div class="stat">
+            <span>💼 Gastos del negocio</span>
+
+            <span>
+                S/ <span id="txtNegocio">0.00</span>
+            </span>
+        </div>
+
+
+        <div class="stat">
+            <span>🏠 Gastos de la casa</span>
+
+            <span>
+                S/ <span id="txtCasa">0.00</span>
+            </span>
+        </div>
+
+    </div>
+
+
+    <div class="card cardCentro">
+
+        <h2>📈 Ganancia</h2>
+
+        <p class="money">
+            S/ <span id="txtGanancia">0.00</span>
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>📊 Estado del negocio</h2>
+
+        <div
+            id="estadoBox"
+            class="estado verdeEstado">
+
+            <span id="mensajeEstado">
+                Todavía no hay suficientes datos.
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <button
+        class="verde"
+        onclick="mostrar('ventas')">
+        Registrar otra venta
+    </button>
+
+
+    <button
+        class="azul"
+        onclick="mostrar('gastos')">
+        Registrar otro gasto
+    </button>
+
+
+    <button
+        class="rojo"
+        onclick="confirmarBorrado()">
+        Borrar todos los datos
+    </button>
+
+
+    <button
+        class="gris"
+        onclick="mostrar('inicio')">
+        Volver al inicio
+    </button>
+
+</div>
+<!-- ================= MENU INFERIOR ================= -->
+
+<div class="bottomNav">
+
+    <button
+        class="navBtn activeNav"
+        id="navInicio"
+        onclick="mostrar('inicio')">
+
+        <span>🏠</span>
+        Inicio
+
+    </button>
+
+
+    <button
+        class="navBtn"
+        id="navVentas"
+        onclick="mostrar('ventas')">
+
+        <span>🛒</span>
+        Ventas
+
+    </button>
+
+
+    <button
+        class="navBtn"
+        id="navGastos"
+        onclick="mostrar('gastos')">
+
+        <span>💰</span>
+        Gastos
+
+    </button>
+
+
+    <button
+        class="navBtn"
+        id="navResumen"
+        onclick="mostrar('resumen')">
+
+        <span>📊</span>
+        Resumen
+
+    </button>
+
+</div>
+
+</div>
+<script>
+
+/* =====================================================
+   VARIABLES
+===================================================== */
+
+let capital = 0;
+let ventas = 0;
+let gastosNegocio = 0;
+let gastosCasa = 0;
+
+let listaVentas = [];
+let listaGastos = [];
+
+
+/* =====================================================
+   CARGAR DATOS
+===================================================== */
+
+function cargarDatos() {
+
+    capital =
+        parseFloat(localStorage.getItem("capital")) || 0;
+
+    ventas =
+        parseFloat(localStorage.getItem("ventas")) || 0;
+
+    gastosNegocio =
+        parseFloat(localStorage.getItem("gastosNegocio")) || 0;
+
+    gastosCasa =
+        parseFloat(localStorage.getItem("gastosCasa")) || 0;
+
+    listaVentas =
+        JSON.parse(localStorage.getItem("listaVentas")) || [];
+
+    listaGastos =
+        JSON.parse(localStorage.getItem("listaGastos")) || [];
+
+    actualizarResumen();
+    mostrarListaVentas();
+    mostrarListaGastos();
+}
+
+
+/* =====================================================
+   GUARDAR DATOS
+===================================================== */
+
+function guardarDatos() {
+
+    localStorage.setItem(
+        "capital",
+        capital
+    );
+
+    localStorage.setItem(
+        "ventas",
+        ventas
+    );
+
+    localStorage.setItem(
+        "gastosNegocio",
+        gastosNegocio
+    );
+
+    localStorage.setItem(
+        "gastosCasa",
+        gastosCasa
+    );
+
+    localStorage.setItem(
+        "listaVentas",
+        JSON.stringify(listaVentas)
+    );
+
+    localStorage.setItem(
+        "listaGastos",
+        JSON.stringify(listaGastos)
+    );
+}
+
+
+/* =====================================================
+   CAMBIAR PANTALLAS
+===================================================== */
+
+function mostrar(id) {
+
+    const pantallas =
+        document.querySelectorAll(".screen");
+
+    pantallas.forEach(function(p) {
+
+        p.classList.remove("active");
+
+    });
+
+
+    const pantalla =
+        document.getElementById(id);
+
+    if (pantalla) {
+
+        pantalla.classList.add("active");
+
+    }
+
+
+    actualizarNavegacion(id);
+
+
+    if (id === "resumen") {
+
+        actualizarResumen();
+
+    }
+}
+
+
+/* =====================================================
+   NAVEGACION
+===================================================== */
+
+function actualizarNavegacion(id) {
+
+    const botones =
+        document.querySelectorAll(".navBtn");
+
+
+    botones.forEach(function(btn) {
+
+        btn.classList.remove("activeNav");
+
+    });
+
+
+    if (id === "inicio") {
+
+        document
+            .getElementById("navInicio")
+            .classList.add("activeNav");
+
+    }
+
+
+    if (id === "ventas") {
+
+        document
+            .getElementById("navVentas")
+            .classList.add("activeNav");
+
+    }
+
+
+    if (id === "gastos") {
+
+        document
+            .getElementById("navGastos")
+            .classList.add("activeNav");
+
+    }
+
+
+    if (id === "resumen") {
+
+        document
+            .getElementById("navResumen")
+            .classList.add("activeNav");
+
+    }
+}
+/* =====================================================
+   GUARDAR CAPITAL
+===================================================== */
+
+function guardarCapital() {
+
+    let valor =
+        parseFloat(
+            document.getElementById("capitalInicial").value
+        );
+
+
+    if (isNaN(valor) || valor <= 0) {
+
+        alert("⚠️ Ingrese un capital válido.");
+
+        return;
+    }
+
+
+    capital = valor;
+
+    guardarDatos();
+    actualizarResumen();
+
+
+    document.getElementById(
+        "capitalInicial"
+    ).value = "";
+
+
+    alert(
+        "✅ Capital inicial de S/ " +
+        capital.toFixed(2) +
+        " registrado correctamente."
+    );
+
+
+    mostrar("ventas");
+}
+
+
+/* =====================================================
+   AGREGAR VENTA
+===================================================== */
+
+function agregarVenta() {
+
+    let producto =
+        document
+            .getElementById("producto")
+            .value
+            .trim();
+
+
+    let precio =
+        parseFloat(
+            document.getElementById("precio").value
+        );
+
+
+    let cantidad =
+        parseInt(
+            document.getElementById("cantidad").value
+        );
+
+
+    if (producto === "") {
+
+        alert(
+            "⚠️ Ingrese el nombre del producto."
+        );
+
+        return;
+    }
+
+
+    if (isNaN(precio) || precio <= 0) {
+
+        alert(
+            "⚠️ Ingrese un precio válido."
+        );
+
+        return;
+    }
+
+
+    if (isNaN(cantidad) || cantidad <= 0) {
+
+        alert(
+            "⚠️ Ingrese una cantidad válida."
+        );
+
+        return;
+    }
+
+
+    let total =
+        precio * cantidad;
+
+
+    ventas += total;
+
+
+    listaVentas.push({
+
+        producto: producto,
+
+        precio: precio,
+
+        cantidad: cantidad,
+
+        total: total,
+
+        fecha:
+            new Date()
+                .toLocaleDateString("es-PE")
+
+    });
+
+
+    guardarDatos();
+
+    mostrarListaVentas();
+
+    actualizarResumen();
+
+
+    document.getElementById(
+        "producto"
+    ).value = "";
+
+
+    document.getElementById(
+        "precio"
+    ).value = "";
+
+
+    document.getElementById(
+        "cantidad"
+    ).value = "";
+
+
+    alert(
+        "✅ Venta registrada por S/ " +
+        total.toFixed(2)
+    );
+}
+/* =====================================================
+   MOSTRAR VENTAS
+===================================================== */
+
+function mostrarListaVentas() {
+
+    const contenedor =
+        document.getElementById("listaVentas");
+
+
+    if (listaVentas.length === 0) {
+
+        contenedor.innerHTML =
+            '<div class="vacio">Todavía no hay ventas registradas.</div>';
+
+        return;
+    }
+
+
+    contenedor.innerHTML = "";
+
+
+    listaVentas
+        .slice()
+        .reverse()
+        .forEach(function(venta) {
+
+            const item =
+                document.createElement("div");
+
+
+            item.className = "item";
+
+
+            item.innerHTML =
+                "<strong>" +
+                venta.producto +
+                "</strong>" +
+
+                "<small>" +
+                venta.cantidad +
+                " unidad(es) × S/ " +
+                Number(venta.precio).toFixed(2) +
+                "</small>" +
+
+                "<small>" +
+                "Total: <b>S/ " +
+                Number(venta.total).toFixed(2) +
+                "</b> · " +
+                venta.fecha +
+                "</small>";
+
+
+            contenedor.appendChild(item);
+
+        });
+}
+
+
+/* =====================================================
+   AGREGAR GASTO
+===================================================== */
+
+function agregarGasto() {
+
+    let tipo =
+        document
+            .getElementById("tipoGasto")
+            .value;
+
+
+    let monto =
+        parseFloat(
+            document
+                .getElementById("montoGasto")
+                .value
+        );
+
+
+    if (isNaN(monto) || monto <= 0) {
+
+        alert(
+            "⚠️ Ingrese un monto válido."
+        );
+
+        return;
+    }
+
+
+    if (tipo === "negocio") {
+
+        gastosNegocio += monto;
+
+    } else {
+
+        gastosCasa += monto;
+
+    }
+
+
+    listaGastos.push({
+
+        tipo: tipo,
+
+        monto: monto,
+
+        fecha:
+            new Date()
+                .toLocaleDateString("es-PE")
+
+    });
+
+
+    guardarDatos();
+
+    mostrarListaGastos();
+
+    actualizarResumen();
+
+
+    document.getElementById(
+        "montoGasto"
+    ).value = "";
+
+
+    if (tipo === "casa") {
+
+        alert(
+            "⚠️ Gasto personal registrado. " +
+            "Recuerda separar el dinero del hogar " +
+            "del capital del negocio."
+        );
+
+    } else {
+
+        alert(
+            "✅ Gasto del negocio registrado correctamente."
+        );
+
+    }
+}
+/* =====================================================
+   MOSTRAR GASTOS
+===================================================== */
+
+function mostrarListaGastos() {
+
+    const contenedor =
+        document.getElementById("listaGastos");
+
+
+    if (listaGastos.length === 0) {
+
+        contenedor.innerHTML =
+            '<div class="vacio">Todavía no hay gastos registrados.</div>';
+
+        return;
+    }
+
+
+    contenedor.innerHTML = "";
+
+
+    listaGastos
+        .slice()
+        .reverse()
+        .forEach(function(gasto) {
+
+            const item =
+                document.createElement("div");
+
+
+            if (gasto.tipo === "casa") {
+
+                item.className =
+                    "item itemCasa";
+
+
+                item.innerHTML =
+                    "<strong>🏠 Gasto de la casa</strong>" +
+
+                    "<small>" +
+                    "Monto: <b>S/ " +
+                    Number(gasto.monto).toFixed(2) +
+                    "</b>" +
+                    "</small>" +
+
+                    "<small>" +
+                    gasto.fecha +
+                    "</small>";
+
+            } else {
+
+                item.className =
+                    "item itemNegocio";
+
+
+                item.innerHTML =
+                    "<strong>💼 Gasto del negocio</strong>" +
+
+                    "<small>" +
+                    "Monto: <b>S/ " +
+                    Number(gasto.monto).toFixed(2) +
+                    "</b>" +
+                    "</small>" +
+
+                    "<small>" +
+                    gasto.fecha +
+                    "</small>";
+
+            }
+
+
+            contenedor.appendChild(item);
+
+        });
+}
+
+
+/* =====================================================
+   ACTUALIZAR RESUMEN
+===================================================== */
+
+function actualizarResumen() {
+
+    let disponible =
+        capital +
+        ventas -
+        gastosNegocio -
+        gastosCasa;
+
+
+    let ganancia =
+        ventas -
+        gastosNegocio;
+
+
+    document.getElementById(
+        "txtCapital"
+    ).innerText =
+        capital.toFixed(2);
+
+
+    document.getElementById(
+        "txtVentas"
+    ).innerText =
+        ventas.toFixed(2);
+
+
+    document.getElementById(
+        "txtNegocio"
+    ).innerText =
+        gastosNegocio.toFixed(2);
+
+
+    document.getElementById(
+        "txtCasa"
+    ).innerText =
+        gastosCasa.toFixed(2);
+
+
+    document.getElementById(
+        "txtDisponible"
+    ).innerText =
+        disponible.toFixed(2);
+
+
+    document.getElementById(
+        "txtGanancia"
+    ).innerText =
+        ganancia.toFixed(2);
+
+
+    /* ================= COLOR GANANCIA ================= */
+
+    const gananciaElemento =
+        document.getElementById("txtGanancia");
+
+
+    if (ganancia >= 0) {
+
+        gananciaElemento.className =
+            "gananciaPositiva";
+
+    } else {
+
+        gananciaElemento.className =
+            "gananciaNegativa";
+
+    }
+
+
+    /* ================= ESTADO ================= */
+
+    let mensaje = "";
+    let clase = "";
+
+
+    if (
+        capital === 0 &&
+        ventas === 0 &&
+        gastosNegocio === 0 &&
+        gastosCasa === 0
+    ) {
+
+        mensaje =
+            "Comienza registrando tu capital inicial para conocer el estado de tu negocio.";
+
+        clase =
+            "verdeEstado";
+
+    }
+
+    else if (gastosCasa === 0) {
+
+        mensaje =
+            "😊 Excelente administración. No has utilizado dinero del negocio para gastos personales.";
+
+        clase =
+            "verdeEstado";
+
+    }
+
+    else if (gastosCasa <= 50) {
+
+        mensaje =
+            "⚠️ Cuidado. Has utilizado parte del dinero del negocio para gastos de hogar.";
+
+        clase =
+            "amarilloEstado";
+
+    }
+
+    else {
+
+        mensaje =
+            "🚨 Alerta. Estás utilizando demasiado dinero del negocio para gastos personales. Esto puede afectar tu capital.";
+
+        clase =
+            "rojoEstado";
+
+    }
+
+
+    const estadoBox =
+        document.getElementById("estadoBox");
+
+
+    estadoBox.className =
+        "estado " + clase;
+
+
+    document.getElementById(
+        "mensajeEstado"
+    ).innerText =
+        mensaje;
+}
+/* =====================================================
+   BORRAR TODOS LOS DATOS
+===================================================== */
+
+function confirmarBorrado() {
+
+    let confirmar =
+        confirm(
+            "¿Seguro que deseas borrar todos los datos de ControlCapital? Esta acción no se puede deshacer."
+        );
+
+
+    if (!confirmar) {
+
+        return;
+
+    }
+
+
+    capital = 0;
+
+    ventas = 0;
+
+    gastosNegocio = 0;
+
+    gastosCasa = 0;
+
+    listaVentas = [];
+
+    listaGastos = [];
+
+
+    localStorage.removeItem("capital");
+
+    localStorage.removeItem("ventas");
+
+    localStorage.removeItem("gastosNegocio");
+
+    localStorage.removeItem("gastosCasa");
+
+    localStorage.removeItem("listaVentas");
+
+    localStorage.removeItem("listaGastos");
+
+
+    mostrarListaVentas();
+
+    mostrarListaGastos();
+
+    actualizarResumen();
+
+
+    alert(
+        "✅ Todos los datos fueron eliminados."
+    );
+
+
+    mostrar("inicio");
+}
+
+
+/* =====================================================
+   INICIAR APLICACION
+===================================================== */
+
+cargarDatos();
+
+</script>
+
+</body>
+</html>
